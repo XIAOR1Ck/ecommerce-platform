@@ -14,7 +14,7 @@ const startServer = async () => {
             throw err;
         });
 
-        app.listen(process.env.PORT || 8000, () => console.log("Server is running!!"));
+        app.listen(process.env.PORT || 8000, () => console.log(`Server is running!! on port ${process.env.PORT} or port 8000`));
     } catch (err) {
 
     console.error(err.message);
