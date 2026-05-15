@@ -50,3 +50,37 @@ export const handleBuyerSignup = async (req, res) => {
     }
 }
 
+// Handle Buyer Login
+export const handleBuyerLogin = async (req, res) => {
+    try {
+       const { email, password } = req.body;
+        const checkUser = await Buyer.findOne({ email });
+        if (!checkUser) {
+            return res.status(404).json({error: "Seller Not Found"});
+        }
+        
+        // check password
+        const isMatch = await bcryptjs.compare(password, checkUser.password);
+
+        if (!isMatch) {
+            return res.status(401).json({error: "Invalid Credentials!!"});
+        }
+
+        // generate token and set cookie
+
+        const token = jwt.sign({_id: isMatch._id}, process.env.JWT_SECRET);
+        res.cookie(
+            "token", token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+            }
+        )
+        .status(200)
+        .json({success: true, message: "Buyer login Successful"});
+
+    } catch (err) {
+       console.error("Error during login!!", err);
+        res.status(500).json({error: "Failed to login!"});
+    }
+}
+
