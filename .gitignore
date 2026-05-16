@@ -1,2 +1,6 @@
+# backend modules
 backend/.env
 backend/node_modules
+
+#frontend modules
+frontend/node_modules
