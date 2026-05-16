@@ -59,12 +59,16 @@ function Login() {
     return (
         <>
             <motion.div
-                className="flex justify-center h-full w-full items-center"
-                initial={{ opacity: 0, y: -50 }}
-                animate={{ opacity: 1, y: 0 }}
+                className="flex justify-center h-full w-full items-center bg-slate-700/50"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 transition={{ duration: 1 }}>
                 
-                <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-5 w-md" onSubmit={handleForm}>
+                <motion.form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-5 w-md" onSubmit={handleForm}
+                initial={{ opacity: 0, y: -50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1 }}
+>
                     <div className="flex justify-center mb-3">
                         <h1 className="text-3xl font-semibold text-zinc-700">Login</h1>
                     </div>
@@ -107,7 +111,7 @@ function Login() {
                             {loading ? "Logging in..." : "Login"}
                         </button>
                     </div>
-                </form>
+                </motion.form>
             </motion.div>   
             <ToastContainer />
         </>

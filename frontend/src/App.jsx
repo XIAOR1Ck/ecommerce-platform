@@ -1,11 +1,14 @@
 import AppRoutes from "./routes/Routes";
+import Nav from "./components/Nav";
 function App () {
    
     return (
-        <div className="w-full h-full bg-linear-to-r from-zinc-800 via-zinc-700 to-zinc-800 text-zinc-300">
-            <AppRoutes />
-        </div>
-    );
+<>
+  <div className="fixed inset-0 -z-10 bg-slate-950 bg-[radial-gradient(#444444_1px,transparent_1px)] [background-size:50px_50px]" />
+
+  <Nav />
+  <AppRoutes />
+</>        );
 }
 
 export default App;
