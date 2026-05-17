@@ -30,13 +30,14 @@ export const handleBuyerSignup = async (req, res) => {
         });
 
         //Generate jwt token
-        const token = jwt.sign({_id: newUser._id}, process.env.JWT_SECRET);
+        const token = jwt.sign({_id: newUser._id}, process.env.JWT_SECRET, {expiresIn: '7d'});
 
-        //set cookie using the JWT
-        res.cookie(
+       
+res.cookie(
             "token", token, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === "production",
+                sameSite: "lax"
             }
         )
         .status(200)
@@ -56,7 +57,7 @@ export const handleBuyerLogin = async (req, res) => {
        const { email, password } = req.body;
         const checkUser = await Buyer.findOne({ email });
         if (!checkUser) {
-            return res.status(404).json({error: "Seller Not Found"});
+            return res.status(404).json({error: "User Not Found"});
         }
         
         // check password
@@ -67,18 +68,18 @@ export const handleBuyerLogin = async (req, res) => {
         }
 
         // generate token and set cookie
+        const token = jwt.sign({_id: checkUser._id}, process.env.JWT_SECRET);
 
-        const token = jwt.sign({_id: isMatch._id}, process.env.JWT_SECRET);
         res.cookie(
             "token", token, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === "production",
+                sameSite: "lax"
             }
         )
         .status(200)
-        .json({success: true, message: "Buyer login Successful"});
-
-    } catch (err) {
+        .json({success: true, message: "Buyer login Successful"}); 
+} catch (err) {
        console.error("Error during login!!", err);
         res.status(500).json({error: "Failed to login!"});
     }

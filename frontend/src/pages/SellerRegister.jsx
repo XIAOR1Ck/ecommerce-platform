@@ -39,6 +39,7 @@ function SellerRegister() {
                        "Content-Type": "application/json",
                     },
                 body: JSON.stringify(formData),
+                credentials: 'include'
 });
             const body = await response.json()
              console.log(body);

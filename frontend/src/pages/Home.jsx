@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import sinkingFund from "../../public/sinking-fund.jpg"
+import sinkingFund from "../assets/sinking-fund.jpg"
 import { Link } from "react-router";
 function Home() {
 
