@@ -1,9 +1,15 @@
 //helped by AI
 import { useState } from 'react';
-import { Link } from 'react-router'; // assuming you're using react-router-dom
+import { Link } from 'react-router';
+import { useAtom } from 'jotai';
+import { cartItemsNo } from '../state/cart.atom';
+import { userRole, isLoggedIn } from '../state/user.atom';
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [role] = useAtom(userRole);
+  const [noCart] = useAtom(cartItemsNo);
+  const [isLogged] = useAtom(isLoggedIn);
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -22,9 +28,30 @@ const Navbar = () => {
           <div className="ml-10 flex items-baseline space-x-4">
             <Link to="/" className="text-gray-800 hover:text-gray-600 hover:scale-103 px-3 py-2 rounded-md text-md font-medium">Home</Link>
             <Link to="/store" className="text-gray-800 hover:text-gray-600 hover:scale-103 px-3 py-2 rounded-md text-md font-medium">Store</Link>
-            <Link to="/buyer/signup" className="text-gray-800 hover:text-gray-600 hover:scale-103 px-3 py-2 rounded-md text-md font-medium">Register as a Buyer</Link>
-            <Link to="/seller/signup" className="text-gray-800 hover:text-gray-600 hover:scale-103 px-3 py-2 rounded-md text-md font-medium">Register as a Seller</Link>
-            <Link to="/login" className="text-gray-800 hover:text-gray-600 hover:scale-103 px-3 py-2 rounded-md text-md font-medium">Login</Link>
+            
+            {!isLogged ? (
+              // Not logged in - show register and login options
+              <>
+                <Link to="/buyer/signup" className="text-gray-800 hover:text-gray-600 hover:scale-103 px-3 py-2 rounded-md text-md font-medium">Register as a Buyer</Link>
+                <Link to="/seller/signup" className="text-gray-800 hover:text-gray-600 hover:scale-103 px-3 py-2 rounded-md text-md font-medium">Register as a Seller</Link>
+                <Link to="/login" className="text-gray-800 hover:text-gray-600 hover:scale-103 px-3 py-2 rounded-md text-md font-medium">Login</Link>
+              </>
+            ) : (
+              // Logged in - show welcome message and cart
+              <>
+                <span className="text-gray-800 px-3 py-2 rounded-md text-md font-medium">
+                  Welcome, {role}
+                </span>
+                <Link to="/cart" className="text-gray-800 hover:text-gray-600 hover:scale-103 px-3 py-2 rounded-md text-md font-medium relative">
+                  Cart
+                  {(role === "buyer") ? (
+                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                      cart({noCart})
+                    </span>
+                  ): <></>}
+                </Link>
+              </>
+            )}
           </div>
         </div>
 
@@ -68,27 +95,52 @@ const Navbar = () => {
             >
               Store
             </Link>
-            <Link
-              to="/buyer/signup"
-              className="block text-gray-800 hover:text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Register as a Buyer
-            </Link>
-            <Link
-              to="/seller/signup"
-              className="block text-gray-800 hover:text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Register as a Seller
-            </Link>
-            <Link
-              to="/login"
-              className="block text-gray-800 hover:text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Login
-            </Link>
+            
+            {!isLogged ? (
+              // Not logged in - show register and login options
+              <>
+                <Link
+                  to="/buyer/signup"
+                  className="block text-gray-800 hover:text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Register as a Buyer
+                </Link>
+                <Link
+                  to="/seller/signup"
+                  className="block text-gray-800 hover:text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Register as a Seller
+                </Link>
+                <Link
+                  to="/login"
+                  className="block text-gray-800 hover:text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Login
+                </Link>
+              </>
+            ) : (
+              // Logged in - show welcome message and cart
+              <>
+                <span className="block text-gray-800 px-3 py-2 rounded-md text-base font-medium">
+                  Welcome, {role}
+                </span>
+                <Link
+                  to="/cart"
+                  className="block text-gray-800 hover:text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium relative"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Cart
+                  {noCart > 0 && (
+                    <span className="ml-2 bg-red-500 text-white text-xs rounded-full px-2 py-0.5 inline-flex items-center justify-center">
+                      {noCart}
+                    </span>
+                  )}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}

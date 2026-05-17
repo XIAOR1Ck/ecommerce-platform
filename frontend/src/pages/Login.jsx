@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ToastContainer, toast } from "react-toastify";
+import { userRole, isLoggedIn } from "../state/user.atom";
+import { useAtom } from "jotai";
+import { useNavigate } from "react-router";
 
 
 function Login() {
@@ -10,6 +13,10 @@ function Login() {
         password: "",
     });
     const [loading, setLoading] = useState(false);
+    const [ , setRole ] = useAtom(userRole);
+    const [ , setLogin] = useAtom(isLoggedIn);
+    const navigate = useNavigate();
+
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -31,10 +38,10 @@ function Login() {
         
         try {
             const endpoint = formData.role === 'Buyer' 
-                ? 'http://localhost:4455/api/buyer/login' 
-                : 'http://localhost:4455/api/seller/login';
+                ? '/api/buyer/login' 
+                : '/api/seller/login';
                 
-            const response = await fetch(endpoint, {
+            const response = await fetch(`${import.meta.env.VITE_API_BASE}${endpoint}`, {
                 method: "POST",
                 headers: {
                        "Content-Type": "application/json",
@@ -46,7 +53,11 @@ function Login() {
              console.log(body);
             if (response.status === 200) {
                 toast.success("Login Successful!", { autoClose: 2000 });
-                // TODO: Redirect or store token
+                
+                setRole(formData.role);
+                setLogin(true);
+                setTimeout(() => navigate("/store"), 2000);
+
             }else {
                 throw new Error(body.error)
 }

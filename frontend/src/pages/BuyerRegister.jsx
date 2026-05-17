@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ToastContainer, toast } from "react-toastify";
-
+import { isLoggedIn, userRole } from "../state/user.atom";
+import { useAtom } from "jotai";
+import { useNavigate } from "react-router";
 
 function BuyerRegister() {
     const [formData, setFormData] = useState({
@@ -12,6 +14,9 @@ function BuyerRegister() {
         deliveryLocation: "",
     });
     const [loading, setLoading] = useState(false);
+    const [ , setRole ] = useAtom(userRole);
+    const [ , setLogin] = useAtom(isLoggedIn);
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -32,9 +37,9 @@ function BuyerRegister() {
         setLoading(true);
         
         try {
-            const endpoint = 'http://localhost:4455/api/buyer/signup'
+            const endpoint = '/api/buyer/signup'
                 
-            const response = await fetch(endpoint, {
+            const response = await fetch(`${import.meta.env.VITE_API_BASE}${endpoint}`, {
                 method: "POST",
                 headers: {
                        "Content-Type": "application/json",
@@ -45,8 +50,10 @@ function BuyerRegister() {
             const body = await response.json()
              console.log(body);
             if (response.status === 200) {
-                toast.success("SignUp Successful!", { autoClose: 2000 });
-                // TODO: Redirect or store token
+                toast.success("SignUp Successful! Redirecting...", { autoClose: 2000 });
+                setRole("buyer");
+                setLogin(true);
+                setTimeout(() => navigate("/store"), 2000);
             }else {
                 throw new Error(body.error)
 }
