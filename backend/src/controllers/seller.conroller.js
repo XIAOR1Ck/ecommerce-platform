@@ -115,7 +115,7 @@ export const addProduct = async (req, res) => {
             description,
             price,
             category,
-            image: req.file.path, 
+            image: `/uploads/${req.file.filename}`, 
             seller: req.user._id, // user is attached to the request by the middleware
 });
             

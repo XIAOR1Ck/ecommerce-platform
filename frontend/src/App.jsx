@@ -1,5 +1,6 @@
 import AppRoutes from "./routes/Routes";
 import Navbar from "./components/Nav";
+
 function App () {
 
    
