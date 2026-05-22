@@ -5,6 +5,7 @@ import BuyerRegister from "../pages/BuyerRegister";
 import Home from "../pages/Home";
 import AddItems from "../pages/AddItems";
 import Store from "../pages/Store"
+import Cart from "../pages/Cart";
 
 function AppRoutes () {
 
@@ -16,6 +17,7 @@ function AppRoutes () {
             <Route path="/buyer/signup" element={<BuyerRegister />} />
             <Route path="/seller/additems" element={<AddItems />} />
             <Route path="/store" element={<Store />} />
+            <Route path="/cart" element={<Cart />} />
 
     </Routes>
     );

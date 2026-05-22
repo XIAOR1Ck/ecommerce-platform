@@ -47,4 +47,8 @@ MyStore is a slick and responsive e-commerce website designed to create a intuat
 
 ![Add Items](./screenshots/add-product-toast.png)
 
+### Cart
+
+![Cart](./screenshots/cart.png)
+
 ### More Features on the way

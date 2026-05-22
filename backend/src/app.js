@@ -3,7 +3,7 @@ import cors from "cors"
 import { BuyerRouter } from "./routes/buyer.routes.js";
 import { SellerRouter } from "./routes/seller.routes.js";
 import cookieParser from "cookie-parser";
-import { fetchAllProducts } from "./controllers/product.controller.js";
+import { fetchAllProducts ,productdetails } from "./controllers/product.controller.js";
 
 const app = express(); //created express app
 
@@ -18,7 +18,8 @@ app.use("/uploads", express.static("src/uploads"));
 //setup Routes
 app.use('/api/buyer/', BuyerRouter);
 app.use('/api/seller/', SellerRouter);
-app.get('/api/getproducts', fetchAllProducts)
+app.get('/api/getproducts', fetchAllProducts);
+app.get('/api/getproducts/:id', productdetails);
 
 export default app;
 
